@@ -6,22 +6,36 @@ export default function App() {
   const [nome, setNome] = useState("");
   const [valor1, setValor1] = useState(0);
   const [valor2, setValor2] = useState(0);
+  const [valor3, setValor3] = useState(0);
   const [resultadoSoma, setResultadoSoma] = useState(0);
-
+  const [resultadoSub, setResultadoSub] = useState(0);
+  const [resultadoMulti, setResultadoMulti] = useState(0);
+  const [resultadoDiv, setResultadoDiv] = useState(0);
   /* Criando funções*/
 
   /* Função para somar */
+ 
   const funcSomar = () => {
-    setResultadoSoma(parseInt(valor1) + parseInt(valor2));
+    setResultadoSoma(parseInt(valor1) + parseInt(valor2) + parseInt(valor3));
   }
 
   /* Função para subtrair */
 
+  const funcSub = () => {
+    setResultadoSub(parseInt(valor1) - parseInt(valor2) -  parseInt(valor3));
+  }
+
   /* Função para multiplicar */
+
+ const funcMulti = () => {
+    setResultadoMulti(parseInt(valor1) * parseInt(valor2) * parseInt(valor3));
+  }
 
   /* Função para dividir */
 
-
+ const funcDiv = () => {
+    setResultadoDiv(parseInt(valor1) / parseInt(valor2) / parseInt(valor3));
+  }
 
   return (
     <View style={styles.container}>
@@ -60,9 +74,83 @@ export default function App() {
                 placeholder="Segundo valor:"
                 onChangeText={setValor2}
               />
+              <TextInput style={styles.inputSoma}
+                placeholder="Terceiro valor:"
+                onChangeText={setValor3}
+              />
             </View>
             <Button title="Somar" onPress={funcSomar} />
             <Text style={styles.text}> O resultado é: {resultadoSoma}</Text>
+            <View style={styles.separator} />
+            {/* --------------------------------------------- */}
+
+              {/* --------------------------------------------- */}
+            <Text style={styles.text}>
+              Subtrair dois valores:
+            </Text>
+            <View style={styles.inputContainer}>
+              <TextInput style={styles.inputSoma}
+                placeholder="Primeiro valor:"
+                onChangeText={setValor1}
+              />
+              <TextInput style={styles.inputSoma}
+                placeholder="Segundo valor:"
+                onChangeText={setValor2}
+              />
+               <TextInput style={styles.inputSoma}
+                placeholder="Terceiro valor:"
+                onChangeText={setValor3}
+              />
+            </View>
+            <Button title="Subtrair" onPress={funcSub} />
+            <Text style={styles.text}> O resultado é: {resultadoSub}</Text>
+            <View style={styles.separator} />
+            {/* --------------------------------------------- */}
+
+              {/* --------------------------------------------- */}
+            <Text style={styles.text}>
+              Multiplicar dois valores:
+            </Text>
+            <View style={styles.inputContainer}>
+              <TextInput style={styles.inputSoma}
+                placeholder="Primeiro valor:"
+                onChangeText={setValor1}
+              />
+              <TextInput style={styles.inputSoma}
+                placeholder="Segundo valor:"
+                onChangeText={setValor2}
+              /> 
+               <TextInput style={styles.inputSoma}
+                placeholder="Terceiro valor:"
+                onChangeText={setValor3}
+              />
+             
+            </View>
+            <Button title="Multiplicar" onPress={funcMulti} />
+            <Text style={styles.text}> O resultado é: {resultadoMulti}</Text>
+            <View style={styles.separator} />
+            {/* --------------------------------------------- */}
+
+              {/* --------------------------------------------- */}
+            <Text style={styles.text}>
+              Dividir dois valores:
+            </Text>
+            <View style={styles.inputContainer}>
+              <TextInput style={styles.inputSoma}
+                placeholder="Primeiro valor:"
+                onChangeText={setValor1}
+              />
+              <TextInput style={styles.inputSoma}
+                placeholder="Segundo valor:"
+                onChangeText={setValor2}
+              />
+               <TextInput style={styles.inputSoma}
+                placeholder="Terceiro valor:"
+                onChangeText={setValor3}
+              />
+            </View>
+            <Button title="Dividir" onPress={funcDiv} />
+            <Text style={styles.text}> O resultado é: {resultadoDiv}</Text>
             <View style={styles.separator} />
             {/* --------------------------------------------- */}
 
@@ -166,7 +254,7 @@ const styles = StyleSheet.create({
     width: 150,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "white",
+    backgroundColor: "yellow",
     marginHorizontal: 5,
   },
   image: {
